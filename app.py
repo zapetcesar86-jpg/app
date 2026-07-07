@@ -88,6 +88,9 @@ def inicializar_base_datos():
     conexion.commit()
     conexion.close()
 
+# Aseguramos que las tablas existan cuando se carga la aplicación.
+inicializar_base_datos()
+
 def encriptar_contrasena(password):
     """Cifra la contraseña usando SHA256 por seguridad."""
     return hashlib.sha256(password.encode()).hexdigest()
